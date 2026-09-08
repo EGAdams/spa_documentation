@@ -93,6 +93,7 @@ this one) has no way to tell it apart from finished work.
 /home/adamsl/letta-code/node_modules/.bin/tsc -p app_tests/tsconfig.json
 
 # Run browser characterization tests headlessly, or watch them in Chrome.
+# Both scripts compile browser_tests/ to dist/browser_tests/ first (pretest).
 npm test
 npm run test:headed
 
@@ -105,6 +106,20 @@ npm run test:headed
 # (exact snippet in skills/building-the-spa/SKILL.md).
 python3 -c "import markdown; ..."   # -> home_claude_md.html
 ```
+
+`browser_tests/` is TypeScript, one directory per module, and must be compiled
+before it runs -- WSL Node has type stripping disabled and the Windows Node the
+headed run uses is 22.11, which predates it. `dist/` is gitignored, so the
+compiled tests are a build product like `dist/app/`. `browser_tests/`'s own
+`tsconfig.json` emits; it does not extend `app/tsconfig.json`, because the tests
+need Node types and `NodeNext` resolution the browser design does not.
+
+The suite is wired through `browser_tests/composition-root/composition-root.ts`,
+the only module allowed to name a concrete implementation. Host differences live
+behind the `PlatformProfile` abstract factory (Windows/WSL vs Linux), and every
+headed-only behaviour -- the step dialog, the window focus call, the hold-open
+banner -- is a Null Object in headless runs rather than an `if` inside a test.
+Tests speak only to the `SpaPage` page object; no test names a raw selector.
 
 The headed test command uses Windows Node and native Windows Chrome so the
 browser appears on the user's desktop instead of inside WSLg. It keeps a final

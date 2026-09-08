@@ -31,29 +31,31 @@ DOC_FILES = {
 # catherine_agent_sdk/basic_agent reference item), so they're excluded.
 SOURCE_DERIVED_DOCS = ( "source", "class_diagram", "sequence_diagram" )
 
+# Paths are relative to voice_communication/, which split into two package
+# roots ( ts/ and py/ ) on 2026-09-04; the prefixes below are load-bearing.
 VOICE_COMMUNICATION_SOURCE_FILES = {
-    "interfaces": "interfaces/index.ts",
-    "typescript_contracts": "typescript_contracts/contracts.ts",
-    "pydantic_models": "pydantic_models/models.py",
-    "input_draft": "input_draft/input_draft.ts",
-    "voice_session": "voice_session/voice_session.ts",
-    "conversation_agent": "conversation_agent/conversation_agent.ts",
-    "spoken_output_policy": "spoken_output_policy/spoken_output_policy.ts",
-    "conversation_coordinator": "conversation_coordinator/conversation_coordinator.ts",
-    "letta_agent_adapter": "letta_agent_adapter/letta_agent_adapter.ts",
-    "audio_capture": "audio_capture/audio_capture.py",
-    "transcription_strategy": "transcription_strategy/transcription_strategy.py",
-    "route_strategy": "route_strategy/route_strategy.ts",
-    "speech_synthesizer": "speech_synthesizer/speech_synthesizer.py",
-    "note_command_channel": "note_command_channel/note_command_channel.ts",
-    "detection_interface": "detection_interface/detection_interface.py",
-    "language_processor": "language_processor/language_processor.ts",
-    "design_protocol": "design_protocol/design_protocol.ts",
-    "pipecat_service_client": "pipecat_service_client/pipecat_service_client.ts",
-    "pipecat_local_service": "pipecat_local_service/pipecat_local_service.py",
-    "pipeline_factory": "pipeline_factory/pipeline_factory.py",
-    "toyota_voice_application": "toyota_voice_application/toyota_voice_application.ts",
-    "voice_health_observer": "voice_health_observer/voice_health_observer.ts",
+    "interfaces": "ts/src/interfaces/index.ts",
+    "typescript_contracts": "ts/src/typescript_contracts/contracts.ts",
+    "pydantic_models": "py/src/voice_communication/pydantic_models/models.py",
+    "input_draft": "ts/src/input_draft/input_draft.ts",
+    "voice_session": "ts/src/voice_session/voice_session.ts",
+    "conversation_agent": "ts/src/conversation_agent/conversation_agent.ts",
+    "spoken_output_policy": "ts/src/spoken_output_policy/spoken_output_policy.ts",
+    "conversation_coordinator": "ts/src/conversation_coordinator/conversation_coordinator.ts",
+    "letta_agent_adapter": "ts/src/letta_agent_adapter/letta_agent_adapter.ts",
+    "audio_capture": "py/src/voice_communication/audio_capture/audio_capture.py",
+    "transcription_strategy": "py/src/voice_communication/transcription_strategy/transcription_strategy.py",
+    "route_strategy": "ts/src/route_strategy/route_strategy.ts",
+    "speech_synthesizer": "py/src/voice_communication/speech_synthesizer/speech_synthesizer.py",
+    "note_command_channel": "ts/src/note_command_channel/note_command_channel.ts",
+    "detection_interface": "py/src/voice_communication/detection_interface/detection_interface.py",
+    "language_processor": "ts/src/language_processor/language_processor.ts",
+    "design_protocol": "ts/src/design_protocol/design_protocol.ts",
+    "pipecat_service_client": "ts/src/pipecat_service_client/pipecat_service_client.ts",
+    "pipecat_local_service": "py/src/voice_communication/pipecat_local_service/pipecat_local_service.py",
+    "pipeline_factory": "py/src/voice_communication/pipeline_factory/pipeline_factory.py",
+    "toyota_voice_application": "ts/src/toyota_voice_application/toyota_voice_application.ts",
+    "voice_health_observer": "ts/src/voice_health_observer/voice_health_observer.ts",
 }
 
 
