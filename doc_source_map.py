@@ -83,6 +83,10 @@ def resolve_source_path( item_path: str ) -> Path | None:
 
     section, rest = parts[ 0 ], parts[ 1: ]
 
+    if section == "receptionist_operations" and len( rest ) == 1:
+        if rest[ 0 ] in ( "interfaces", "conversation", "tax_intent", "http_client", "workflow_model", "request_context" ):
+            return REPO_ROOT / "lancedb_memory/receptionist_team/operations" / rest[ 0 ] / "__init__.py"
+
     if section == "claude_agent_adapter" and len( rest ) == 1:
         return REPO_ROOT / "claude_agent_adapter" / f"{rest[ 0 ]}.py"
 

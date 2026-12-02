@@ -67,6 +67,17 @@ const sections = {
       },
     },
   },
+  receptionist_operations: {
+    label: "Receptionist Operations",
+    items: {
+      interfaces: { label: "Main Interfaces" },
+      conversation: { label: "Operational Conversation" },
+      tax_intent: { label: "Tax Assignment Policy" },
+      workflow_model: { label: "Workflow Model" },
+      request_context: { label: "Request Context" },
+      http_client: { label: "Workflow HTTP Adapter" },
+    },
+  },
   voice_communication: {
     label: "Voice Communication",
     items: {
